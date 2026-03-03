@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+  //1)  You are given the number of hours worked.a program to calculate and print the overtime pay.
+//   i/p=10 o/p=200
+
+
+let worked=10
+let overTimePay=0
+if(worked>8){
+   
+  overTimePay=(worked-8)*100
+console.log(overTimePay)
+}else{
+   console.log( overTimePay)
+}
+
+//2) marks = 85 Output: Good
+let marks=85;
+function grade(){
+
+    if(marks>=90){
+    return "exellent"
+}else if(marks>=75){
+    return "Good";
+}else if(marks>=40){
+    return "pass"
+}else{
+    return "fail"
+}
+}
+
+let result=grade(marks)
+console.log(result)
+
+
+//3)
+
+let arr=[]
+
+    function printPat(n) {
+      for(let row=n;row>0;row--){
+          for(let num=n;num>0;num--){
+              for(let repeat=1; repeat<=row;repeat++){
+            arr.push(num)
+          }
+      }
+    arr.push(-1)
+        
+    }
+    return arr
+}
+
+let ans=printPat(3)
+console.log(ans);
+
+//o/p= [3, 3, 3, 2, 2, 2, 1, 1, 1, -1, 3, 3, 2, 2, 1, 1, -1, 3, 2, 1, -1]
+
+//4) n=9
+ function getTable(n) {
+        // code here
+        let mul=[]
+    for(let i=0;i<=10;i++){
+        if(i>=1){
+          mul.push(i*n)  
+        }
+    }  
+    return mul;
+    }
+    let res=getTable(9)
+    console.log(res)
+ // o/p=[9, 18, 27, 36, 45, 54, 63, 72, 81, 90]
+
+//  5)Input: a1 = 2, a2 = 3, n = 4 , Output: 5 .Explanation: The series is: 2,3,4,5,6.... Thus, the 4th term is 5.
+function nthTermOfAP(a1, a2, n) {
+        // code here
+       let ans=a2-a1
+       let p=a1
+      for(let i=1;i<n;i++){
+        p=p+ans 
+      }
+      return p;
+}
+
+ let a=nthTermOfAP(2,3,4);
+ console.log(a)
+
+ //6) Given a positive number n. Find the sum of all the digits of n. Input: n = 687 Output: 21
+  function sumOfDigits(n) {
+        // code here
+         let str=n.toString()
+        let sum=0;
+        for(let i=0;i<str.length;i++){
+         sum=sum+parseInt(str[i]) 
+        }
+       return sum; 
+    }
+
+    let o=sumOfDigits(416);
+    console.log(o);
+// 7)
+
+function armstrongNumber(n) {
+        // code here
+        let str=n.toString();
+        let cube=0
+        for(let i=0;i<str.length;i++){
+          cube=cube+ str[i]*str[i]*str[i] //multiplication  automatically converts number
+        }
+         if(n===cube){
+              return true
+          }else{
+              return false
+          }
+    }
+   let c=armstrongNumber(153) ;
+   console.log(c);
+
+// 7)factorial n=5 o/p=120
+   function factorial(n) {
+        // code here
+        let f=1;
+   for(let i=1;i<=n;i++){
+       f=f*i
+   }
+   return f
+    }
+
+   let fac= factorial(5);
+   console.log(fac);
+
+   function isPrime(n) {
+        // code here
+     for(let i=2;i<=n;i++){
+       if(n%i!==0){
+           return true
+       }else{
+           return false
+       }
+     }   
+    }
+
+  let p=isPrime(7)
+  console.log(p)
+
+  //8) diagnol
+
+  let array= [[11, 2, 4], [4, 5, 6], [10, 8, -12]];
+  let resu=0
+  let r=0
+  for(let i=0;i<array.length;i++){
+  resu=resu+array[i][i];
+r=r+array[i][array.length-1-i]
+  }
+
+  console.log(Math.abs(resu-r)); 
+//    console.log(r); //15
+
+
+// 9)
+function staircase(n) {
+    // Write your code here
+
+for(let i=0;i<n;i++){
+    let row=""
+           
+  // for(let j=1;j<=n-i-1;j++){
+  //   row=row+""  
+  // } 
+  for(let k=0;k<i+1;k++){
+     row=row+"*"  
+  } 
+ console.log(row);
+}
+}
+staircase(6);
+//   console.log(draw);
+
+// 10)
+function birthdayCakeCandles(candles) {
+    // Write your code here
+    let t=0
+    let count=0
+   for(let i=0;i<candles.length;i++){
+    if(candles[i]>t){
+     t=candles[i];
+     count=1
+    }else if(candles[i]==t){
+        count++
+    }
+  }
+   return count ;  
+}
+let b=birthdayCakeCandles([3,2,1,3]);
+console.log(b);
+
+// 11) 
+function timeConversion(s) {
+    let time=s.slice(0,2)
+    let res=s.slice(2,8);
+    let hour=s.slice(8,10);
+     if(hour=='AM'){
+        if(time==='12' ){
+            time=0  
+        }
+     
+     }else {
+        if(time!=='12'){
+      time=parseInt(time)+12
+     }
+     }
+let sum=time.toString().padStart(2,"0")
+return  sum+res
+}
+timeConversion(['01:01:00PM']);
+
+// 12)
+
+function gradingStudents(grades) {
+   
+ for(let i=0;i<grades.length;i++){
+   let a=grades[i]%5
+   let rem=5-a
+   let out=grades[i]+rem
+   let diff=out-grades[i]
+   if(grades[i]>=38 && diff<3){
+    grades[i]=out
+   }
+        
+}
+return grades
+}
+let output=gradingStudents([73,67,38,33]);
+console.log(output)
+
+// 13)[3, 7, 2, 9, 5] → output: 9
+let max=[3, 7, 2, 9, 5,10];
+let m=max[0]
+for(let i=1;i<max.length;i++){
+if(max[i]>m){
+    m=max[i];
+}
+}
+console.log(m);
+
+// 14)
+
+function findSum(n) {
+        // code here
+        let inter=0
+     for(let i=0;i<=n;i++){
+        inter=inter+i
+     } 
+     return inter 
+    }
+
+   let f= findSum(4);
+   console.log(f)
+    </script>
+</body>
+</html>
+
+
+
+

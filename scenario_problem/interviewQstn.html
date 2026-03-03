@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+// 1) Count Occurrences
+let occ=[1, 2, 2, 3, 1, 2, 4];
+let first=0;
+let sec=0
+let third=0
+let fourth=0
+for(let i=0;i<occ.length;i++){
+ if(occ[i]==1){
+first++
+ }else if(occ[i]===2){
+sec++
+ }else if(occ[i]===3){
+   third++
+}else{
+    fourth++
+}
+
+ }
+
+console.log("1 st count:",first)
+console.log("2nd st count:",sec)
+console.log("3rd st count:",third)
+console.log("4th st count:",fourth)
+
+let array=[1,2,2,3,1,2,4,10,10,5]
+let count={}
+
+for(let i=0;i<array.length;i++){
+let num=array[i]; //oject count[num] we have to access like this
+
+if(count[num]){
+    count[num]++
+}else{
+    count[num]=1
+}
+
+}
+
+console.log(count);
+
+// 3)
+let a=[2,7,14,25,21,28,9,23,35];
+let b=[]
+for(let i=0;i<a.length;i++){
+
+    if(a[i]%7==0){
+     b.push(a[i]);
+    }
+}
+console.log(b);
+
+//4
+
+let arr = [5, 3, 9, 1, 9, 4, 1, 9];
+
+// Step 1: find max and min
+let maxValue = arr[0];
+let minValue = arr[0];
+
+for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > maxValue) {
+        maxValue = arr[i];
+    }
+
+    if (arr[i] < minValue) {
+        minValue = arr[i];
+    }
+}
+
+// Step 2: count occurrences
+let maxCount = 0;
+let minCount = 0;
+
+for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === maxValue) {
+        maxCount++;
+    }
+
+    if (arr[i] === minValue) {
+        minCount++;
+    }
+}
+
+console.log("Max value:", maxValue);
+console.log("Max count:", maxCount);
+
+console.log("Min value:", minValue);
+console.log("Min count:", minCount);
+  
+
+// 5
+let secLar = [10, 5, 8, 20, 15]
+
+// let largest=0;
+let secondLar=0
+let largest=secLar[0]
+for(let i=1;i<secLar.length;i++){
+if(secLar[i]>largest){
+    secondLar=largest
+  largest=secLar[i]
+}else if (arr[i] > secondLar && arr[i] !== largest) {
+        secondLar = arr[i];
+    }
+}
+console.log(largest);
+console.log(secondLar);
+
+//6)reverse/o/p=AsHwin
+
+let rev='niwsha';
+let ans=rev.split('').reverse().join('')
+let op=ans.charAt(0).toUpperCase()+ans.slice(1,2)+ans.charAt(2).toUpperCase()+ans.slice(3);
+console.log(op);
+
+// 7 frequent character
+let fre=[1, 2,2,2,2,2, 3, 4, 4,4, 5];
+let seen=[];
+let duplicate=[]
+for(let i=0;i<fre.length;i++){
+if(seen.includes(fre[i]) ){
+    if(!duplicate.includes(fre[i])){
+  duplicate.push(fre[i]);
+    }
+}else{
+   seen.push(fre[i])
+}
+}
+// console.log(one);
+console.log(duplicate);
+
+// 8)Input: let arr= [1, 2, 3, 4] Output: 1 3 .even positions  take odd positions skip
+
+ function getAlternates(arr){
+        // code here
+        let ab=[arr[0]]
+      for(let i=1;i<arr.length;i++){
+        if(i%2==0){
+            ab.push(arr[i])
+        }  
+      } 
+      return ab;
+    }
+
+    let alt=getAlternates([1, 2, 3, 4,6,9])
+console.log(alt)
+
+//9) Input: arr= [1, 2, 3, 4, 5], d = 2  // Output: [3, 4, 5, 1, 2]
+// Explanation: when rotated by 2 elements, it becomes 3 4 5 1 2.
+ function rotateArr(arr, d) {
+    d=d%arr.length
+      let a=arr.slice(0,2)
+     let b=arr.slice(2)
+     return b+","+a
+    }
+    let rot= rotateArr([1,2,3,4,5],2)
+    console.log(rot)
+
+    //10 most frequent number
+let freq=[1,2,2,3,3,3,3,4,4]; 
+let times={};   //it take object like this times[1]=1 {1:1} 
+
+for(let i=0;i<freq.length;i++){
+if(times[freq[i]]){
+    times[freq[i]]++
+}else{
+      times[freq[i]]=1
+}
+}
+console.log(times)
+    </script>
+</body>
+</html>
