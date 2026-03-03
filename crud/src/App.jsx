@@ -9,7 +9,7 @@ const[edit,setEdit]=useState(null)
    const handleClick=()=>{
     if(edit!==null){
       // UPDATE
-    setItems(items.map((item, i) =>
+    setItems(items.map((item, i) =>    //immutable means state change if we use map it give new id did not affter original array
       i === edit ? input : item
     ))
     setEdit('')
